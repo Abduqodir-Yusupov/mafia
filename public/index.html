@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МАФИЯ ОНЛАЙН — Комнаты по коду</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="phase-landing">
+  <div class="noir-vignette" aria-hidden="true"></div>
+  <div class="noir-grid" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="btnHomeBrand" type="button" title="МАФИЯ ОНЛАЙН">
+        <svg class="brand-emblem" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="4" stroke="#D61F2C" stroke-width="2" fill="#0B0B0B" />
+          <path d="M8 23H28" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="square" />
+          <path d="M12 23L14.5 13L18 15.5L21.5 13L24 23" fill="#D61F2C" />
+          <circle cx="18" cy="27.5" r="2" fill="#D61F2C" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">МАФИЯ</span>
+          <span class="brand-sub" data-i18n="brandSub">ОНЛАЙН</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="room-pill hidden" id="topbarRoomPill">
+          <span class="room-pill-label" data-i18n="roomLabel">КОМНАТА</span>
+          <span class="room-pill-code" id="topbarRoomCode">------</span>
+          <button class="icon-btn" id="btnTopCopyCode" type="button" data-i18n-title="copyCodeTitle" title="Скопировать код">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="ru">RU · Русский</option>
+          <option value="en">EN · English</option>
+          <option value="uz">UZ · O'zbekcha</option>
+          <option value="ar">AR · العربية</option>
+          <option value="es">ES · Español</option>
+        </select>
+
+        <button class="btn btn-ghost btn-sm" id="btnOpenRules" type="button" data-i18n="rulesBtn">Правила</button>
+        <button class="btn btn-ghost btn-sm hidden" id="btnLeaveRoom" type="button" data-i18n="leaveBtn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== LANDING VIEW ==================== -->
+    <section class="view" id="viewLanding">
+      <div class="hero">
+        <div class="hero-kicker">
+          <span class="rule-red"></span>
+          <span data-i18n="heroKicker">КЛАССИЧЕСКАЯ ПСИХОЛОГИЧЕСКАЯ ИГРА</span>
+          <span class="rule-red"></span>
+        </div>
+        <h1 class="hero-title" data-i18n="heroTitle">МАФИЯ</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Создайте закрытую комнату, отправьте код друзьям и выясните, кто прячется за маской мирного жителя.
+        </p>
+      </div>
+
+      <div class="server-alert hidden" id="serverAlert">
+        <div class="server-alert-title" data-i18n="serverAlertTitle">Нет подключения к серверу комнат</div>
+        <p class="server-alert-text" id="serverAlertText" data-i18n="serverAlertText">
+          Чтобы создавать комнаты и играть онлайн, запустите start.bat (или команду node server.js) и откройте http://localhost:3000.
+        </p>
+        <div class="server-alert-actions">
+          <a class="btn btn-primary btn-sm" href="http://localhost:3000" data-i18n="openLocalhost">Открыть localhost:3000</a>
+          <button class="btn btn-ghost btn-sm" id="btnRetryServer" type="button" data-i18n="retryServer">Проверить снова</button>
+        </div>
+      </div>
+
+      <div class="landing-card">
+        <div class="form-group">
+          <label for="inputName" class="form-label" data-i18n="nameLabel">ВАШЕ ИМЯ В ИГРЕ</label>
+          <input
+            id="inputName"
+            class="input"
+            type="text"
+            maxlength="20"
+            data-i18n-placeholder="namePlaceholder"
+            placeholder="Например: Алекс"
+            autocomplete="nickname"
+          />
+        </div>
+
+        <div class="landing-split">
+          <div class="landing-panel">
+            <div class="panel-eyebrow" data-i18n="newGameEyebrow">НОВАЯ ИГРА</div>
+            <h2 class="panel-title" data-i18n="createRoomTitle">Создать комнату</h2>
+            <p class="panel-text" data-i18n="createRoomDesc">Вы станете ведущим, получите код приглашения и сможете настроить роли и таймеры.</p>
+            <button class="btn btn-primary btn-block" id="btnCreateRoom" type="button">
+              <span data-i18n="createRoomBtn">Создать комнату</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="landing-divider" aria-hidden="true">
+            <span data-i18n="orDivider">ИЛИ</span>
+          </div>
+
+          <div class="landing-panel">
+            <div class="panel-eyebrow" data-i18n="haveInviteEyebrow">ЕСТЬ ПРИГЛАШЕНИЕ</div>
+            <h2 class="panel-title" data-i18n="joinRoomTitle">Войти по коду</h2>
+            <div class="join-row">
+              <input
+                id="inputRoomCode"
+                class="input input-code"
+                type="text"
+                maxlength="6"
+                placeholder="ABC123"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button class="btn btn-white" id="btnJoinRoom" type="button" data-i18n="joinRoomBtn">Войти</button>
+            </div>
+            <p class="panel-hint" id="inviteLinkHint" data-i18n="codeHint">Код состоит из 6 букв и цифр.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-showcase" aria-label="Roles">
+        <div class="role-chip"><span class="dot red"></span><span data-i18n="chipMafiaDon">Мафия и Дон</span></div>
+        <div class="role-chip"><span class="dot white"></span><span data-i18n="chipDoctor">Доктор</span></div>
+        <div class="role-chip"><span class="dot white"></span><span data-i18n="chipSheriff">Шериф</span></div>
+        <div class="role-chip"><span class="dot muted"></span><span data-i18n="chipCitizen">Мирные жители</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== LOBBY VIEW ==================== -->
+    <section class="view hidden" id="viewLobby">
+      <div class="invite-banner">
+        <div class="invite-code-block">
+          <div class="invite-label" data-i18n="inviteCodeLabel">КОД КОМНАТЫ ДЛЯ ВХОДА</div>
+          <div class="invite-code" id="lobbyCodeDisplay">------</div>
+        </div>
+        <div class="invite-actions">
+          <button class="btn btn-primary" id="btnCopyCode" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="copyCodeBtn">Скопировать код</span>
+          </button>
+          <button class="btn btn-white" id="btnCopyLink" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span data-i18n="copyLinkBtn">Скопировать ссылку</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lobby-grid">
+        <!-- Players column -->
+        <div class="surface-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title"><span data-i18n="playersTitle">Игроки</span> <span class="badge-count" id="lobbyPlayerCount">0/16</span></h2>
+              <p class="card-subtitle" data-i18n="playersSubtitle">Минимум 4 игрока для старта партии</p>
+            </div>
+            <button class="btn btn-ghost btn-sm hidden" id="btnAddBot" type="button" data-i18n="addBotBtn">+ Бот</button>
+          </div>
+
+          <div class="lobby-players" id="lobbyPlayersList"></div>
+
+          <div class="lobby-start-bar">
+            <button class="btn btn-primary btn-block btn-lg hidden" id="btnStartGame" type="button" data-i18n="startGameBtn">
+              Начать игру
+            </button>
+            <div class="waiting-host-note hidden" id="waitingHostNote" data-i18n="waitingHost">
+              Ожидаем, пока ведущий начнёт партию…
+            </div>
+            <p class="start-hint" id="startRequirementHint"></p>
+          </div>
+        </div>
+
+        <!-- Settings + Chat column -->
+        <div class="lobby-side">
+          <div class="surface-card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="settingsTitle">Настройки партии</h2>
+              <span class="badge-outline" id="settingsModeTag">Просмотр</span>
+            </div>
+
+            <div class="settings-grid" id="settingsForm">
+              <label class="setting-row">
+                <span data-i18n="setMafiaCount">Количество мафии</span>
+                <select id="setMafiaCount" class="select">
+                  <option value="0" data-i18n="autoOption">Авто</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </label>
+
+              <label class="setting-toggle">
+                <span data-i18n="setDoctor">Доктор (лечит ночью)</span>
+                <input type="checkbox" id="setUseDoctor" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              </label>
+
+              <label class="setting-toggle">
+                <span data-i18n="setSheriff">Шериф (проверяет роли)</span>
+                <input type="checkbox" id="setUseSheriff" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              </label>
+
+              <label class="setting-toggle">
+                <span data-i18n="setDon">Дон мафии (при 2+ мафии)</span>
+                <input type="checkbox" id="setUseDon" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              </label>
+
+              <label class="setting-toggle">
+                <span data-i18n="setRevealRoles">Раскрывать роль при выбытии</span>
+                <input type="checkbox" id="setRevealRoles" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              </label>
+
+              <div class="timer-settings-row">
+                <label class="mini-field">
+                  <span data-i18n="setNightSec">Ночь (с)</span>
+                  <input type="number" id="setNightTime" class="input input-sm" min="15" max="120" step="5" />
+                </label>
+                <label class="mini-field">
+                  <span data-i18n="setDaySec">День (с)</span>
+                  <input type="number" id="setDayTime" class="input input-sm" min="20" max="240" step="10" />
+                </label>
+                <label class="mini-field">
+                  <span data-i18n="setVoteSec">Голос (с)</span>
+                  <input type="number" id="setVoteTime" class="input input-sm" min="15" max="120" step="5" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card chat-card lobby-chat-card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="lobbyChatTitle">Чат лобби</h2>
+            </div>
+            <div class="chat-messages" id="lobbyChatMessages"></div>
+            <form class="chat-form" id="lobbyChatForm">
+              <input type="text" id="lobbyChatInput" class="input" maxlength="300" data-i18n-placeholder="chatPlaceholder" placeholder="Написать сообщение…" autocomplete="off" />
+              <button type="submit" class="btn btn-white btn-sm" data-i18n="sendShort">Отпр.</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME VIEW ==================== -->
+    <section class="view hidden" id="viewGame">
+      <!-- Phase Bar -->
+      <div class="phase-bar">
+        <div class="phase-meta">
+          <span class="phase-badge" id="phaseBadge">НОЧЬ</span>
+          <span class="phase-round" id="phaseRound">Раунд 1</span>
+          <span class="phase-progress-info" id="phaseProgressInfo"></span>
+        </div>
+
+        <div class="phase-timer-wrap">
+          <div class="phase-timer-num" id="phaseTimerNum">00:30</div>
+          <div class="phase-timer-track">
+            <div class="phase-timer-fill" id="phaseTimerFill"></div>
+          </div>
+        </div>
+
+        <div class="phase-controls">
+          <button class="btn btn-ghost btn-sm hidden" id="btnRequestVote" type="button">
+            <span data-i18n="toVoteBtn">К голосованию</span> (<span id="skipVoteCounter">0/0</span>)
+          </button>
+          <button class="btn btn-white btn-sm hidden" id="btnSkipPhase" type="button" data-i18n="nextBtn">
+            Далее
+          </button>
+        </div>
+      </div>
+
+      <!-- My Role Banner -->
+      <div class="role-strip" id="myRoleStrip">
+        <div class="role-strip-icon" id="myRoleIcon"></div>
+        <div class="role-strip-body">
+          <div class="role-strip-label" data-i18n="yourRoleLabel">ВАША РОЛЬ</div>
+          <div class="role-strip-name" id="myRoleName">—</div>
+        </div>
+        <div class="role-strip-instruction" id="myRoleInstruction">—</div>
+        <div class="don-mode-switch hidden" id="donModeSwitch">
+          <button type="button" class="mode-btn active" data-don-mode="mafia_kill" data-i18n="donKillMode">Выстрел</button>
+          <button type="button" class="mode-btn" data-don-mode="don_check" data-i18n="donCheckMode">Поиск Шерифа</button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <!-- Arena / Players -->
+        <div class="arena-col">
+          <div class="arena-header">
+            <h2 class="section-heading" id="arenaHeading">Участники</h2>
+            <button class="btn btn-outline-red btn-sm hidden" id="btnVoteSkip" type="button">
+              Пропустить голосование
+            </button>
+          </div>
+
+          <div class="players-grid" id="gamePlayersGrid"></div>
+
+          <!-- Private Log / Dossier -->
+          <div class="surface-card dossier-card hidden" id="privateLogCard">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="dossierTitle">Секретное досье</h3>
+            </div>
+            <ul class="dossier-list" id="privateLogList"></ul>
+          </div>
+        </div>
+
+        <!-- Game Chat -->
+        <div class="surface-card chat-card game-chat-card">
+          <div class="chat-tabs" id="gameChatTabs">
+            <button type="button" class="chat-tab active" data-channel="all" data-i18n="tabAll">Общий</button>
+            <button type="button" class="chat-tab hidden" data-channel="mafia" id="tabMafiaChat" data-i18n="tabMafia">Мафия</button>
+            <button type="button" class="chat-tab hidden" data-channel="dead" id="tabDeadChat" data-i18n="tabDead">Призраки</button>
+          </div>
+          <div class="chat-messages" id="gameChatMessages"></div>
+          <form class="chat-form" id="gameChatForm">
+            <input type="text" id="gameChatInput" class="input" maxlength="300" data-i18n-placeholder="chatPlaceholder" placeholder="Написать сообщение…" autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm" id="gameChatSend" data-i18n="sendShort">Отпр.</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DRAMATIC OVERLAYS ==================== -->
+  <!-- Role Reveal Overlay -->
+  <div class="overlay hidden" id="overlayRoleReveal">
+    <div class="reveal-card" id="revealCard">
+      <div class="reveal-card-inner">
+        <div class="reveal-kicker" data-i18n="revealKicker">ВАШЕ НАЗНАЧЕНИЕ</div>
+        <div class="reveal-emblem" id="revealEmblem"></div>
+        <h2 class="reveal-role-name" id="revealRoleName">—</h2>
+        <div class="reveal-faction" id="revealFaction">—</div>
+        <p class="reveal-desc" id="revealDesc">—</p>
+        <div class="reveal-allies hidden" id="revealAllies"></div>
+        <div class="reveal-footer">
+          <span class="reveal-countdown" id="revealCountdown"></span>
+          <button class="btn btn-white btn-sm hidden" id="btnRevealSkip" type="button" data-i18n="revealSkipBtn">Начать ночь сейчас</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Morning / Vote Resolution Overlay -->
+  <div class="overlay hidden" id="overlayBulletin">
+    <div class="bulletin-card">
+      <div class="bulletin-stamp" id="bulletinStamp">СВОДКА УТРА</div>
+      <h2 class="bulletin-title" id="bulletinTitle">—</h2>
+      <p class="bulletin-subtitle" id="bulletinSubtitle"></p>
+      <div class="bulletin-footer">
+        <span class="reveal-countdown" id="bulletinCountdown"></span>
+        <button class="btn btn-white btn-sm hidden" id="btnBulletinSkip" type="button" data-i18n="continueBtn">Продолжить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div class="overlay hidden" id="overlayGameOver">
+    <div class="gameover-card" id="gameOverCard">
+      <div class="gameover-kicker" data-i18n="gameOverKicker">ИГРА ОКОНЧЕНА</div>
+      <h2 class="gameover-title" id="gameOverTitle">—</h2>
+      <p class="gameover-reason" id="gameOverReason"></p>
+      <div class="gameover-roster" id="gameOverRoster"></div>
+      <div class="gameover-actions">
+        <button class="btn btn-primary btn-lg hidden" id="btnRestartGame" type="button" data-i18n="restartBtn">
+          Новая партия в этой комнате
+        </button>
+        <button class="btn btn-ghost btn-lg" id="btnGameOverLeave" type="button" data-i18n="backToMenuBtn">
+          Выйти в меню
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="overlay hidden" id="overlayRules">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-i18n="rulesTitle">Правила игры</h2>
+        <button class="icon-btn" id="btnCloseRules" type="button" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="rules-body">
+        <p data-i18n-html="rulesGoal"><strong>Цель игры:</strong> мирные жители должны вычислить и исключить всю мафию. Мафия побеждает, когда её численность сравнивается с числом мирных.</p>
+        <div class="rules-roles">
+          <div class="rule-item">
+            <span class="rule-tag red" data-i18n="ruleTagMafia">МАФИЯ</span>
+            <p data-i18n="ruleMafiaDesc">Знает своих союзников, общается в закрытом чате ночью и совместно выбирает жертву.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-tag red" data-i18n="ruleTagDon">ДОН</span>
+            <p data-i18n="ruleDonDesc">Глава мафии. Помимо ночного выстрела, может проверять игроков, чтобы найти Шерифа.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-tag white" data-i18n="ruleTagDoctor">ДОКТОР</span>
+            <p data-i18n="ruleDoctorDesc">Каждую ночь спасает одного игрока. Нельзя лечить одного и того же человека две ночи подряд.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-tag white" data-i18n="ruleTagSheriff">ШЕРИФ</span>
+            <p data-i18n="ruleSheriffDesc">Каждую ночь проверяет одного игрока и узнаёт, принадлежит ли он к мафии.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-tag muted" data-i18n="ruleTagCitizen">МИРНЫЙ</span>
+            <p data-i18n="ruleCitizenDesc">Днём обсуждает подозреваемых и участвует в голосовании против мафии.</p>
+          </div>
+        </div>
+        <p class="rules-tip" data-i18n-html="rulesTip">Подсказка: в лобби ведущий может нажать <strong>«+ Бот»</strong>, чтобы быстро заполнить комнату или протестировать игру.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="./i18n.js"></script>
+  <script src="./p2p-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

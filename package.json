@@ -1,0 +1,12 @@
+{
+  "name": "mafia-online",
+  "version": "1.0.0",
+  "description": "Онлайн игра Мафия с комнатами по коду (HTML, CSS, JS + zero-dependency Node.js SSE server)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
